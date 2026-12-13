@@ -17,7 +17,7 @@ curl -fsSL https://xenoci.com/install.sh | sh   # Windows and other installs: do
 box login                                       # GitHub sign-in
 git clone https://github.com/Xeno-CI/react-native-ios-without-mac && cd react-native-ios-without-mac
 box build --platform ios
-box exec -- npx jest      # the app's tests are Jest tests; it has no XCTest target for box test
+box exec -- sh -c 'npm install && npx jest'      # the app's tests are Jest tests; it has no XCTest target for box test
 ```
 
 box sends the folder to a real Mac, builds it and returns the log, with each error as file and line. Your first GitHub sign-in adds $10 of credit, valid for 1 year. iOS time is $0.05 per started minute ([pricing](https://docs.xenoci.com/reference/pricing)).
