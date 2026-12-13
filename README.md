@@ -1,6 +1,6 @@
 # React Native iOS build without a Mac
 
-A plain React Native app that builds and tests for iOS from Windows or Linux with [box](https://xenoci.com/?ref=gh-react-native-ios-without-mac). The app itself is what the React Native generator makes; nothing in it is specific to box.
+A plain React Native app that builds for iOS from Windows or Linux, with its Jest tests run on a Mac, with [box](https://xenoci.com/?ref=gh-react-native-ios-without-mac). The app itself is what the React Native generator makes; nothing in it is specific to box.
 
 ## One line
 
@@ -16,10 +16,11 @@ A plain React Native app made with `@react-native-community/cli init`. box insta
 curl -fsSL https://xenoci.com/install.sh | sh   # Windows and other installs: docs.xenoci.com
 box login                                       # GitHub sign-in
 git clone https://github.com/Xeno-CI/react-native-ios-without-mac && cd react-native-ios-without-mac
-box test --platform ios
+box build --platform ios
+box exec -- npx jest      # the app's tests are Jest tests; it has no XCTest target for box test
 ```
 
-box sends the folder to a real Mac, builds it and returns the log, test results with file and line, and screenshots. Your first GitHub sign-in adds $10 of credit, valid for 1 year. iOS time is $0.05 per started minute ([pricing](https://docs.xenoci.com/reference/pricing)).
+box sends the folder to a real Mac, builds it and returns the log, with each error as file and line. Your first GitHub sign-in adds $10 of credit, valid for 1 year. iOS time is $0.05 per started minute ([pricing](https://docs.xenoci.com/reference/pricing)).
 
 ## GitHub Actions on a box Mac
 
